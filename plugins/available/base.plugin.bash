@@ -188,7 +188,7 @@ if ! _command_exists del; then
 		param 'file or folder to be deleted'
 		example 'del ./file.txt'
 		group 'base'
-		mkdir -p /tmp/.trash && mv "$@" /tmp/.trash
+		mkdir -p /tmp/.trash && command mv "$@" "$(mktemp -d -p /tmp/.trash)"
 	}
 fi
 
